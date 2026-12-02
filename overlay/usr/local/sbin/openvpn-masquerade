@@ -47,10 +47,10 @@ start_rule() {
         fatal "no server subnet found in $server_config"
     source_subnet="$network/$netmask"
 
-    if ! /usr/sbin/iptables -t nat -C POSTROUTING \
+    if ! /usr/sbin/iptables -w 10 -t nat -C POSTROUTING \
             -s "$source_subnet" -o "$interface" -m comment \
             --comment "$rule_comment" -j MASQUERADE 2>/dev/null; then
-        /usr/sbin/iptables -t nat -A POSTROUTING \
+        /usr/sbin/iptables -w 10 -t nat -A POSTROUTING \
             -s "$source_subnet" -o "$interface" -m comment \
             --comment "$rule_comment" -j MASQUERADE
     fi
@@ -65,10 +65,10 @@ stop_rule() {
     [[ $source_subnet =~ ^[0-9.]+/[0-9.]+$ ]] ||
         fatal "invalid source subnet in $state_file"
 
-    if /usr/sbin/iptables -t nat -C POSTROUTING \
+    if /usr/sbin/iptables -w 10 -t nat -C POSTROUTING \
             -s "$source_subnet" -o "$interface" -m comment \
             --comment "$rule_comment" -j MASQUERADE 2>/dev/null; then
-        /usr/sbin/iptables -t nat -D POSTROUTING \
+        /usr/sbin/iptables -w 10 -t nat -D POSTROUTING \
             -s "$source_subnet" -o "$interface" -m comment \
             --comment "$rule_comment" -j MASQUERADE
     fi

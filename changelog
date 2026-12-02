@@ -1,5 +1,7 @@
 turnkey-openvpn-19.1.1 (1) turnkey; urgency=high
 
+  * Wait briefly for the firewall lock when configuring VPN masquerading,
+    so concurrent startup firewall changes do not prevent the service from starting.
   * Generate a unique machine ID when a fresh installation starts, so
     independent installations keep distinct systemd and D-Bus identities.
   * Preserve the destination's machine identity when restoring older
