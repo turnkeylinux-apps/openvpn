@@ -1,9 +1,9 @@
-turnkey-openvpn-19.1 (1) UNRELEASED; urgency=medium
+turnkey-openvpn-19.1 (1) turnkey; urgency=medium
 
   * Refresh only security repositories when installing first-boot
     security updates.
 
- -- Liraz Siri <liraz@liraz.org>  Mon, 30 Nov 2026 18:46:23 +0800
+ -- Liraz Siri <liraz@liraz.org>  Wed, 02 Dec 2026 14:32:00 +0000
 
 turnkey-openvpn-19.0.5 (1) turnkey; urgency=medium
 
